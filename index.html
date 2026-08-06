@@ -6,6 +6,7 @@
 <title>Chandra Prakash — Software Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/png" href="profile.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -899,12 +900,13 @@
     <div class="contact-form-wrap">
       <span class="form-eyebrow mono">Send a message</span>
       <h3 class="form-title">Tell me about the project</h3>
-      <form id="contactForm" action="https://formsubmit.co/ajax/chandraprakashsingh281@gmail.com" method="POST">
+      <form id="contactForm" action="https://formsubmit.co/chandraprakashsingh281@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New message from portfolio site">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
         <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" required placeholder="Your name"></div>
         <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required placeholder="you@email.com"></div>
+        <div class="field"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" required placeholder="your phone number"></div>
         <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea></div>
         <button type="submit" class="btn btn-solid" data-hover>Send Message</button>
         <p class="form-status mono" id="formStatus"></p>
