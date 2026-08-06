@@ -899,7 +899,7 @@
     <div class="contact-form-wrap">
       <span class="form-eyebrow mono">Send a message</span>
       <h3 class="form-title">Tell me about the project</h3>
-      <form id="contactForm">
+      <form id="contactForm" action="https://formsubmit.co/ajax/chandraprakashsingh281@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New message from portfolio site">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_template" value="table">
@@ -978,7 +978,7 @@
       formStatus.className = 'form-status mono';
 
       const formData = new FormData(contactForm);
-      fetch('https://formsubmit.co/ajax/chandraprakashsingh281@gmail.com', {
+      fetch(contactForm.action, {
         method: 'POST',
         body: formData,
         headers: { 'Accept': 'application/json' }
