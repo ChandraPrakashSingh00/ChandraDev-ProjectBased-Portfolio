@@ -970,35 +970,32 @@
   if (contactForm) {
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      const btn = contactForm.querySelector('.btn');
-      const originalLabel = btn.textContent;
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
+      const submitBtn = contactForm.querySelector('.btn');
+      const originalBtnHTML = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending...';
       formStatus.textContent = '';
       formStatus.className = 'form-status mono';
 
+      const formData = new FormData(contactForm);
       fetch('https://formsubmit.co/ajax/chandraprakashsingh281@gmail.com', {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(contactForm)
+        body: formData,
+        headers: { 'Accept': 'application/json' }
       })
-        .then((res) => {
-          if (!res.ok) throw new Error('Request failed');
-          return res.json();
-        })
-        .then(() => {
-          btn.textContent = 'Sent — Thank You';
-          formStatus.textContent = 'Your message has been delivered.';
-          formStatus.classList.add('ok');
-          contactForm.reset();
-          setTimeout(() => { btn.textContent = originalLabel; btn.disabled = false; }, 3000);
-        })
-        .catch(() => {
-          btn.textContent = 'Send Message';
-          btn.disabled = false;
-          formStatus.textContent = 'Something went wrong — please email me directly instead.';
-          formStatus.classList.add('err');
-        });
+      .then(response => {
+        formStatus.textContent = "Thank you — your message has been sent successfully.";
+        formStatus.classList.add('ok');
+        contactForm.reset();
+      })
+      .catch(error => {
+        formStatus.textContent = "Something went wrong. Please try again or email directly.";
+        formStatus.classList.add('err');
+      })
+      .finally(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+      });
     });
   }
 
